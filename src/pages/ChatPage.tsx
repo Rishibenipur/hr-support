@@ -95,8 +95,10 @@ function ChatPage() {
             <span className="eyebrow-line" />
             STATEMENT TO DETAILS
           </span>
-          <h1>BANK DETAILS EXTRACTOR</h1>
-          <p>Upload a statement image and get the important account information in minutes.</p>
+          <h1>
+            Your bank details, <span className="headline-accent">at a glance.</span>
+          </h1>
+          <p>Upload a statement image to extract and copy account and branch details.</p>
         </div>
 
         {error && (

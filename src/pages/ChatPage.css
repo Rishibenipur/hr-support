@@ -134,6 +134,11 @@
   line-height: 1.15;
 }
 
+.headline-accent {
+  color: var(--accent);
+  font-style: italic;
+}
+
 .dashboard-intro p {
   margin: 0;
   color: #77827f;
