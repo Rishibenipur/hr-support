@@ -19,10 +19,7 @@ function ChatHeader({ onNewChat }: ChatHeaderProps) {
           <span className="status-dot" />
           Secure local extraction
         </span>
-        <button className="new-chat-button" onClick={onNewChat} type="button">
-          <Plus size={16} />
-          <span>New extraction</span>
-        </button>
+       
       </div>
     </header>
   );

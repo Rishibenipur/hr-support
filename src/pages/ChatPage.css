@@ -347,8 +347,63 @@
   margin-left: auto;
 }
 
-.loading-icon {
+.results-loading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.results-loading-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  color: var(--accent);
+  background: #eaf3ed;
+  border-radius: 14px;
+}
+
+.results-loading-icon svg {
   animation: spin 900ms linear infinite;
+}
+
+.results-loading h2 {
+  margin: 10px 0 0;
+  color: #2e3c37;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.35px;
+}
+
+.results-loading p {
+  max-width: 290px;
+  margin: 8px 0 17px;
+  color: #8b9690;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.progress-track {
+  width: min(100%, 265px);
+  height: 4px;
+  overflow: hidden;
+  background: #e6eee6;
+  border-radius: 4px;
+}
+
+.progress-track span {
+  width: 28%;
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #287c68, #8cb99c);
+  border-radius: inherit;
+  animation: progress-sweep 1.15s ease-in-out infinite;
 }
 
 .privacy-note {
@@ -566,6 +621,11 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+@keyframes progress-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(460%); }
 }
 
 @media (max-width: 700px) {

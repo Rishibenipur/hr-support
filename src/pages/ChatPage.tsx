@@ -46,16 +46,16 @@ function ChatPage() {
     setError("");
     setBankDetails(null);
     setSelectedFile(file);
+    void extractDetails(file);
   }
 
-  async function extractDetails(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!selectedFile || isLoading) return;
+  async function extractDetails(file: File) {
+    if (isLoading) return;
 
     setError("");
     setIsLoading(true);
     try {
-      const details = await describeBankStatement(selectedFile);
+      const details = await describeBankStatement(file);
       setBankDetails(details);
     } catch (requestError) {
       setError(
@@ -66,6 +66,11 @@ function ChatPage() {
     } finally {
       setIsLoading(false);
     }
+  }
+
+  function submitDetails(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (selectedFile) void extractDetails(selectedFile);
   }
 
   function startNewExtraction() {
@@ -90,7 +95,7 @@ function ChatPage() {
             <span className="eyebrow-line" />
             STATEMENT TO DETAILS
           </span>
-          <h1>Bank detail for HR.</h1>
+          <h1>BANK DETAILS EXTRACTOR</h1>
           <p>Upload a statement image and get the important account information in minutes.</p>
         </div>
 
@@ -110,7 +115,7 @@ function ChatPage() {
               </div>
             </div>
 
-            <form onSubmit={extractDetails}>
+            <form onSubmit={submitDetails}>
               <input
                 ref={fileInput}
                 className="visually-hidden"
@@ -155,18 +160,9 @@ function ChatPage() {
                 type="submit"
                 disabled={!selectedFile || isLoading}
               >
-                {isLoading ? (
-                  <>
-                    <LoaderCircle size={17} className="loading-icon" />
-                    Reading statement…
-                  </>
-                ) : (
-                  <>
-                    <Landmark size={17} />
-                    Extract bank details
-                    <ArrowUpRight size={16} className="extract-arrow" />
-                  </>
-                )}
+                <Landmark size={17} />
+                Extract bank details
+                <ArrowUpRight size={16} className="extract-arrow" />
               </button>
             </form>
 
@@ -179,6 +175,24 @@ function ChatPage() {
           <section className="results-panel" aria-label="Extracted bank details" aria-live="polite">
             {bankDetails ? (
               <BankDetailsResults details={bankDetails} onCopyError={showCopyError} />
+            ) : isLoading ? (
+              <div className="results-loading" role="status" aria-live="polite">
+                <span className="results-loading-icon">
+                  <LoaderCircle size={22} />
+                </span>
+                <span className="panel-step">READING STATEMENT</span>
+                <h2>Finding your bank details</h2>
+                <p>Uploading the image and identifying account information. This may take a moment.</p>
+                <div
+                  className="progress-track results-progress"
+                  role="progressbar"
+                  aria-label="Extracting bank details"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <span />
+                </div>
+              </div>
             ) : (
               <div className="results-empty">
                 <span className="results-icon"><Landmark size={21} /></span>
