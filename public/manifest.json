@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "description": "Extract bank details from images and autofill forms.",
   "permissions": ["activeTab"],
-  "host_permissions": ["http://localhost:8888/*"],
+  "host_permissions": ["https://remedial-grief-recycler.ngrok-free.dev/*"],
   "action": {
     "default_popup": "index.html",
     "default_title": "Bank Details Autofill"

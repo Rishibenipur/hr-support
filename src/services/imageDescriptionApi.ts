@@ -1,7 +1,8 @@
 import type { BankDetails } from "../types/bankDetails";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_IMAGE_API_BASE_URL ?? "http://localhost:8888"
+  import.meta.env.VITE_IMAGE_API_BASE_URL ??
+  "https://remedial-grief-recycler.ngrok-free.dev"
 ).replace(/\/+$/, "");
 
 const detailKeys: (keyof BankDetails)[] = [
