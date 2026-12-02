@@ -5,7 +5,7 @@ interface StreamEvent {
 }
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:9834"
+   "https://remedial-grief-recycler.ngrok-free.dev"
 ).replace(/\/+$/, "");
 
 export async function streamChatResponse(
