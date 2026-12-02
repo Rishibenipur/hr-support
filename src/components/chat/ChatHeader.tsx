@@ -1,10 +1,6 @@
-import { Landmark, Plus } from "lucide-react";
+import { Landmark } from "lucide-react";
 
-interface ChatHeaderProps {
-  onNewChat: () => void;
-}
-
-function ChatHeader({ onNewChat }: ChatHeaderProps) {
+function ChatHeader() {
   return (
     <header className="chat-header">
       <a className="brand" href="/" aria-label="Morrow home">

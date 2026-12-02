@@ -9,7 +9,7 @@ import {
   RotateCcw,
   Upload,
 } from "lucide-react";
-import ChatHeader from "../components/chat/ChatHeader";
+
 import BankDetailsResults from "../components/chat/BankDetailsResults";
 import { describeBankStatement } from "../services/imageDescriptionApi";
 import type { BankDetails } from "../types/bankDetails";
@@ -87,7 +87,7 @@ function ChatPage() {
 
   return (
     <main className="dashboard-app">
-      <ChatHeader onNewChat={startNewExtraction} />
+
 
       <section className="dashboard-main" aria-label="Bank statement dashboard">
         <div className="dashboard-intro">
