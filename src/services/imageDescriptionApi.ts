@@ -5,18 +5,40 @@ const API_BASE_URL = (
   "https://remedial-grief-recycler.ngrok-free.dev"
 ).replace(/\/+$/, "");
 
-const detailKeys: (keyof BankDetails)[] = [
-  "accountNumber",
-  "ifsc",
-  "accountHolderName",
-  "bankName",
-  "branchName",
-  "branchPlace",
-];
+function normalizeBankDetails(value: unknown): BankDetails {
+  if (value == null) {
+    return {
+      accountNumber: "",
+      ifsc: "",
+      accountHolderName: "",
+      bankName: "",
+      branchName: "",
+      branchPlace: "",
+    };
+  }
 
-function isBankDetails(value: unknown): value is BankDetails {
-  if (!value || typeof value !== "object") return false;
-  return detailKeys.every((key) => typeof (value as Record<string, unknown>)[key] === "string");
+  if (typeof value !== "object") {
+    throw new Error("The image service returned an invalid response.");
+  }
+
+  const record = value as Record<string, unknown>;
+  function getValue(key: keyof BankDetails): string {
+    const field = record[key];
+    if (field == null) return "";
+    if (typeof field !== "string") {
+      throw new Error("The image service returned an invalid response.");
+    }
+    return field;
+  }
+
+  return {
+    accountNumber: getValue("accountNumber"),
+    ifsc: getValue("ifsc"),
+    accountHolderName: getValue("accountHolderName"),
+    bankName: getValue("bankName"),
+    branchName: getValue("branchName"),
+    branchPlace: getValue("branchPlace"),
+  };
 }
 
 export async function describeBankStatement(file: File): Promise<BankDetails> {
@@ -49,11 +71,7 @@ export async function describeBankStatement(file: File): Promise<BankDetails> {
   }
 
   const imageDescription = (payload as {
-    data?: { imageDescription?: unknown };
-  })?.data?.imageDescription;
-  if (!isBankDetails(imageDescription)) {
-    throw new Error("The image service response is missing bank account details.");
-  }
-
-  return imageDescription;
+    data?: { imageDescription?: unknown } | null;
+  } | null)?.data?.imageDescription;
+  return normalizeBankDetails(imageDescription);
 }

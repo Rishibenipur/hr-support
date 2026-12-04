@@ -47,7 +47,7 @@ function BankDetailsResults({ details, onCopyError }: BankDetailsResultsProps) {
           <div className="detail-row" key={key}>
             <div className="detail-text">
               <span className="detail-label">{label}</span>
-              <span className="detail-value">{details[key] || "Not found"}</span>
+              <span className="detail-value">{details[key] || "Not available"}</span>
             </div>
             {details[key] && (
               <button
