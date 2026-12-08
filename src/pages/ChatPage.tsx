@@ -3,10 +3,10 @@ import {
   ArrowUpRight,
   Check,
   FileImage,
-  Landmark,
-  LoaderCircle,
-  LockKeyhole,
+  Heart,
+  Leaf,
   RotateCcw,
+  Sparkles,
   Upload,
 } from "lucide-react";
 
@@ -61,7 +61,7 @@ function ChatPage() {
       setError(
         requestError instanceof Error
           ? requestError.message
-          : "Could not read the bank statement. Please try again.",
+          : "Pip couldn't read that picture. Please try again.",
       );
     } finally {
       setIsLoading(false);
@@ -89,16 +89,24 @@ function ChatPage() {
     <main className="dashboard-app">
 
 
-      <section className="dashboard-main" aria-label="Bank statement dashboard">
+      <section className="dashboard-main" aria-label="Pip's little desk">
         <div className="dashboard-intro">
+          <div className="mascot-stage">
+            <img className="mascot-hero" src="/pip-hero.jpg" alt="Pip, a fluffy red panda" />
+            <span className="float-badge float-badge-leaf" aria-hidden="true">
+              <Leaf size={16} />
+            </span>
+            <span className="float-badge float-badge-spark" aria-hidden="true">
+              <Sparkles size={15} />
+            </span>
+          </div>
           <span className="dashboard-eyebrow">
-            <span className="eyebrow-line" />
-            STATEMENT TO DETAILS
+            <Sparkles size={12} />
           </span>
-          <h1>
-            Your bank details, <span className="headline-accent">at a glance.</span>
+          {/* <h1>
+            Meet Pip, <span className="headline-accent">your cozy friend.</span>
           </h1>
-          <p>Upload a statement image to extract and copy account and branch details.</p>
+          <p>Share a picture and Pip will tuck the useful bits into little cards you can copy.</p> */}
         </div>
 
         {error && (
@@ -108,12 +116,12 @@ function ChatPage() {
         )}
 
         <div className={`dashboard-grid ${bankDetails ? "dashboard-grid-results" : ""}`}>
-          <section className="upload-panel" aria-label="Upload a bank statement">
+          <section className="upload-panel" aria-label="Share a picture">
             <div className="panel-heading">
-              <span className="panel-step">01</span>
+              <span className="panel-paw" aria-hidden="true"><Leaf size={15} /></span>
               <div>
-                <h2>Upload statement</h2>
-                <p>Choose a clear image of your bank statement.</p>
+                <h2>Share a picture</h2>
+                <p>A clear photo is all Pip needs.</p>
               </div>
             </div>
 
@@ -123,7 +131,7 @@ function ChatPage() {
                 className="visually-hidden"
                 type="file"
                 accept="image/*"
-                aria-label="Choose bank statement image"
+                aria-label="Choose a picture"
                 onChange={chooseFile}
                 disabled={isLoading}
               />
@@ -141,11 +149,11 @@ function ChatPage() {
                   </span>
                 )}
                 <span className="upload-title">
-                  {selectedFile ? "Choose a different image" : "Choose an image to upload"}
+                  {selectedFile ? "Choose a different picture" : "Pick a picture for Pip"}
                 </span>
-                <span className="upload-copy">PNG, JPG, WEBP and other image formats</span>
+                <span className="upload-copy">PNG, JPG, WEBP and other photos</span>
                 <span className="browse-link">
-                  Browse files <ArrowUpRight size={14} />
+                  Browse photos <ArrowUpRight size={14} />
                 </span>
               </button>
 
@@ -162,33 +170,31 @@ function ChatPage() {
                 type="submit"
                 disabled={!selectedFile || isLoading}
               >
-                <Landmark size={17} />
-                Extract bank details
+                <Sparkles size={17} />
+                Let Pip tidy this
                 <ArrowUpRight size={16} className="extract-arrow" />
               </button>
             </form>
 
             <p className="privacy-note">
-              <LockKeyhole size={13} />
-              Your image is only used to read the details you request.
+              <Heart size={13} />
+              Pip only peeks at the picture you share.
             </p>
           </section>
 
-          <section className="results-panel" aria-label="Extracted bank details" aria-live="polite">
+          <section className="results-panel" aria-label="Your little cards" aria-live="polite">
             {bankDetails ? (
               <BankDetailsResults details={bankDetails} onCopyError={showCopyError} />
             ) : isLoading ? (
               <div className="results-loading" role="status" aria-live="polite">
-                <span className="results-loading-icon">
-                  <LoaderCircle size={22} />
-                </span>
-                <span className="panel-step">READING STATEMENT</span>
-                <h2>Finding your bank details</h2>
-                <p>Uploading the image and identifying account information. This may take a moment.</p>
+                <img className="results-mascot mascot-bob" src="/buddy-squirrel.jpg" alt="" />
+                <span className="panel-step">Pip is looking</span>
+                <h2>Reading your picture</h2>
+                <p>Gathering the useful bits. This only takes a moment.</p>
                 <div
                   className="progress-track results-progress"
                   role="progressbar"
-                  aria-label="Extracting bank details"
+                  aria-label="Pip is looking"
                   aria-valuemin={0}
                   aria-valuemax={100}
                 >
@@ -197,10 +203,9 @@ function ChatPage() {
               </div>
             ) : (
               <div className="results-empty">
-                <span className="results-icon"><Landmark size={21} /></span>
-                <span className="panel-step">02</span>
-                <h2>Your details will appear here</h2>
-                <p>Upload a statement image and extract the account information to see it organized and ready to copy.</p>
+                <span className="panel-step">Saving a spot</span>
+                <h2>Pip is waiting here</h2>
+                <p>Your tidy little cards will nest right here once a picture is in.</p>
                 <div className="empty-fields" aria-hidden="true">
                   <span /><span /><span />
                 </div>
@@ -210,8 +215,8 @@ function ChatPage() {
         </div>
 
         <footer className="dashboard-footer">
-          <span>Bank Details Autofill</span>
-          <span className="footer-status"><span className="status-dot" /> Ready when you are</span>
+          <span className="footer-brand">Pip and friends</span>
+          <span className="footer-status"><span className="status-dot" /> Nest is ready</span>
           <button
             className="reset-button"
             type="button"
@@ -219,7 +224,7 @@ function ChatPage() {
             disabled={isLoading || (!selectedFile && !bankDetails && !error)}
           >
             <RotateCcw size={13} />
-            Start over
+            Start fresh
           </button>
         </footer>
       </section>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy, Landmark } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import type { BankDetails } from "../../types/bankDetails";
 
 interface BankDetailsResultsProps {
@@ -34,12 +34,12 @@ function BankDetailsResults({ details, onCopyError }: BankDetailsResultsProps) {
   return (
     <>
       <div className="results-heading">
-        <div className="results-heading-icon"><Landmark size={17} /></div>
+        <img className="results-heading-photo" src="/buddy-squirrel.jpg" alt="" />
         <div>
-          <span className="results-kicker">EXTRACTION COMPLETE</span>
-          <h2>Bank details</h2>
+          <span className="results-kicker">All tucked in</span>
+          <h2>Your little cards</h2>
         </div>
-        <span className="result-count">6 fields</span>
+        <span className="result-count">6 little notes</span>
       </div>
 
       <div className="details-list">
@@ -63,7 +63,7 @@ function BankDetailsResults({ details, onCopyError }: BankDetailsResultsProps) {
           </div>
         ))}
       </div>
-      <p className="copy-hint">Select the copy icon to copy any field.</p>
+      <p className="copy-hint">Tap the little copy mark on any card.</p>
     </>
   );
 }
