@@ -187,7 +187,6 @@ function ChatPage() {
               <BankDetailsResults details={bankDetails} onCopyError={showCopyError} />
             ) : isLoading ? (
               <div className="results-loading" role="status" aria-live="polite">
-                <img className="results-mascot mascot-bob" src="/buddy-squirrel.jpg" alt="" />
                 <span className="panel-step">Pip is looking</span>
                 <h2>Reading your picture</h2>
                 <p>Gathering the useful bits. This only takes a moment.</p>
